@@ -92,7 +92,7 @@ def output_ins_bed_vcf(args, params, filenames, data):
             if '50bp_or_longer:no' in ls[7]:
                 filt.append('F')
             if not data.merged_res[id][1] == 'PASS':
-                filt.append(data.merged_res[id][1])
+                filt.extend(data.merged_res[id][1])  # one letter per filter, e.g. 'SD' -> 'S', 'D'
             if remove_Y is True and ls[0] in params.chrY:
                 filt.append('Y')
             if single_XY is True and ls[0] in params.chrX:
